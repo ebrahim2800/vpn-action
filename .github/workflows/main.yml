@@ -1,0 +1,20 @@
+name: Free VPS + VPN Panel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  vps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup VPS and VPN Panel
+        run: |
+          sudo apt update -y
+          sudo apt install -y curl sudo
+          curl -LO https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh
+          chmod +x install.sh
+          sudo ./install.sh <<EOF
+2053
+0.0.0.0
+y
+EOF
